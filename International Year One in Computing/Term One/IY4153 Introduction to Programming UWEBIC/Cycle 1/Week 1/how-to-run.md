@@ -9,5 +9,7 @@ Linux: Ctr + Alt + T , for terminal.
 
 2)After opening Terminal run the code:
 python .\src\hello.py
+python .\src\introduction.py
 OR
 python3 .\src\hello.py
+python3 .\src\introduction.py
