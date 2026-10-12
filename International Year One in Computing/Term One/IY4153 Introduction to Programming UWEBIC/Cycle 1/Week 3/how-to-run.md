@@ -8,8 +8,14 @@ Windows: Windows Key + "R", then type "cmd". Or Windows Key + "X" then, click Te
 Linux: Ctr + Alt + T , for terminal.
 
 2)After opening Terminal run the code:
-python .\src\hello.py
-python .\src\introduction.py
+python .\src\Worksheet1.py
+python .\src\Worksheet2.py
+python .\src\Task1-DecisionRepetition.py
+python .\src\Task2-PredictTheOutput.py
+
 OR
-python3 .\src\hello.py
-python3 .\src\introduction.py
+
+python3 .\src\Worksheet1.py
+python3 .\src\Worksheet2.py
+python3 .\src\Task1-DecisionRepetition.py
+python3 .\src\Task2-PredictTheOutput.py
