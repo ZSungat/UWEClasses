@@ -102,9 +102,9 @@ def Task5():
         'soda': 1.20,
         'snack': 1.50
     }
+    
 
     print("\nWelcome to the vending machine!")
-
     print("\nAvailable stock:")
     print(f"Water 0.5L bottle price: £{price["water"]:.2f}, stock: {stock['water']}")
     print(f"Soda 0.33L bottle price: £{price["soda"]:.2f}, stock: {stock["soda"]}")
