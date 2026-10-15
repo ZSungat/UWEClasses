@@ -1,0 +1,35 @@
+start org $1000
+
+count equ 10            ; define the constant 'count'
+
+    lea numbers, a0     ; address of the first word
+    move.w #count, d1   ; number of values to generate
+    move.w #1, d0       ; first value to write
+fill:
+    move.w d0, (a0)     ; write d0 to memory at the address in a0
+    addq.l #2, a0       ; advance to the next word
+    addq.w #1, d0       ; prepare the next value
+    subq.w #1, d1
+    bne fill
+    nop
+
+    org $1060
+numbers: ds.w count     ; allocate 'count' words of storage
+
+    end start
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "Fill a range of memory locations with a sequence of data.",
+;     "name": "sequence",
+;     "language": "M68K",
+;     "createdAt": 1791817709139,
+;     "updatedAt": 1791820399945,
+;     "testcases": [],
+;     "id": "BvBLxvB",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }

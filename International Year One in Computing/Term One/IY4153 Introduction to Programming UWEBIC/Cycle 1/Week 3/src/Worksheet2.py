@@ -92,7 +92,7 @@ def Task5():
     #     3. Finally, write the Python code
 
 
-    stock ={
+    stock ={]
         'water': 5,
         'soda':  3,
         'snack': 2
