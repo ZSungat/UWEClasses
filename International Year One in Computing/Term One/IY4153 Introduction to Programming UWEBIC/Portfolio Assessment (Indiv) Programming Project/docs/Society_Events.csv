@@ -1,0 +1,25 @@
+Event_ID,Event_Name,Event_Category,Event_Date,Venue,Venue_Capacity,Registered_Attendees,Actual_Attendance,Participation_Fee,Event_Status
+E001,Welcome Social,Social,2027-01-15,Main Hall,120,98,91,0,Completed
+E002,Python Study Workshop,Academic,2027-01-22,Computer Lab 1,35,32,30,2.5,Completed
+E003,Five-a-Side Football,Sports,2027-02-05,Sports Centre,60,54,48,5,Completed
+E004,CV and Interview Skills,Careers,2027-02-12,Seminar Room A,45,41,39,0,Completed
+E005,International Food Evening,Social,2027-02-20,Main Hall,120,115,108,4,Completed
+E006,Introduction to Debate,Academic,2027-02-26,Seminar Room B,40,28,25,0,Completed
+E007,Volleyball Tournament,Sports,2027-03-06,Sports Centre,80,72,68,3,Completed
+E008,Employer Networking Evening,Careers,2027-03-12,Main Hall,120,89,81,0,Completed
+E009,Film and Discussion Night,Social,2027-03-20,Student Lounge,70,63,57,2,Completed
+E010,Study Skills Bootcamp,Academic,2027-03-26,Computer Lab 2,35,30,29,0,Completed
+E011,Charity Fun Run,Sports,2027-04-03,Campus Grounds,200,176,161,3,Completed
+E012,Part-time Work Advice,Careers,2027-04-09,Seminar Room A,45,37,34,0,Completed
+E013,Spring Quiz Night,Social,2027-04-17,Main Hall,120,106,99,2,Completed
+E014,Web Design Workshop,Academic,2027-04-23,Computer Lab 1,35,34,33,2.5,Completed
+E015,Badminton Beginners Session,Sports,2027-05-01,Sports Centre,40,31,27,4,Completed
+E016,Graduate Careers Fair,Careers,2027-05-08,Main Hall,120,118,104,0,Completed
+E017,Board Games Afternoon,Social,2027-05-15,Student Lounge,70,46,40,1.5,Completed
+E018,Introduction to Databases,Academic,2027-05-21,Computer Lab 2,35,29,27,2.5,Completed
+E019,Campus Basketball Match,Sports,2027-06-04,Sports Centre,80,75,71,5,Completed
+E020,Entrepreneurship Talk,Careers,2027-06-11,Seminar Room B,40,38,35,0,Completed
+E021,Summer Picnic,Social,2027-06-19,Campus Grounds,150,92,0,3,Planned
+E022,Revision Planning Workshop,Academic,2027-06-25,Seminar Room A,45,40,0,0,Planned
+E023,Outdoor Activity Day,Sports,2027-07-03,Campus Grounds,200,0,0,4,Cancelled
+E024,Student Leadership Panel,Careers,2027-07-10,Main Hall,120,75,0,0,Planned
