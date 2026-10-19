@@ -19,5 +19,21 @@ LOOP
 ;     "id": "oBrIGrx",
 ;     "entry": "main.m68k",
 ;     "settings": {},
+;     "files": {}X
+; }
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "A test project to try out the simulator and a few code snippets.",
+;     "name": "examples",
+;     "language": "M68K",
+;     "createdAt": 1791293264126,
+;     "updatedAt": 1791903121531,
+;     "testcases": [],
+;     "id": "EKrCDDB",
+;     "entry": "main.m68k",
+;     "settings": {},
 ;     "files": {}
 ; }

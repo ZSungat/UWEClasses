@@ -1,0 +1,68 @@
+start   org $1000
+
+maxn    equ 47              ; F(46) = 1,836,311,903 is the largest that fits a signed long
+
+        ; --- prompt and read N ---
+        lea prompt, a1
+        move.w #14, d0      ; print string, no newline
+        trap #15
+
+        move.w #4, d0       ; read number -> d1.l
+        trap #15
+        move.l d1, d2       ; d2 = terms remaining
+
+        ; --- validate N ---
+        ble finish          ; N <= 0: nothing to print
+        cmp.l #maxn, d2
+        ble ok
+        move.l #maxn, d2    ; clamp so results don't overflow
+ok:
+        moveq #0, d3        ; d3 = F(k)    (d0/d1/a1 are used by trap, so use d3/d4)
+        moveq #1, d4        ; d4 = F(k+1)
+
+        ; --- generate and print ---
+loop:
+        move.l d3, d1       ; print current term
+        move.w #3, d0
+        trap #15
+
+        subq.l #1, d2
+        beq finish          ; last term: no trailing comma
+
+        lea comma, a1       ; print ", " separator
+        move.w #14, d0
+        trap #15
+
+        exg d3, d4          ; d3 = F(k+1), d4 = F(k)
+        add.l d3, d4        ; d4 = F(k+2)
+        bra loop
+
+finish:
+        lea newline, a1     ; empty string with CR/LF: end the output line
+        move.w #13, d0
+        trap #15
+
+        move.w #9, d0       ; halt
+        trap #15
+
+prompt:  dc.b 'How many Fibonacci terms? ',0
+comma:   dc.b ', ',0
+newline: dc.b 0
+
+        end start
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "Fill a range of memory locations with a sequence of data.",
+;     "name": "sequence",
+;     "language": "M68K",
+;     "createdAt": 1791817709139,
+;     "updatedAt": 1792448275416,
+;     "testcases": [],
+;     "id": "FzGzvIE",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }

@@ -1,0 +1,67 @@
+    ORG    $1000        ; Program entry point
+
+START:
+    ; ---------------------------------------------------------
+    ; 1. Setup
+    ; ---------------------------------------------------------
+    clr.l D3    ; clear D3 to zero, as a long word
+
+    ; ---------------------------------------------------------
+    ; 2. Poll the keyboard buffer
+    ; ---------------------------------------------------------
+START_LOOP:
+    MOVE.B  #7,D0       ; Load Task 7 (Check for keyboard input) into D0
+    TRAP    #15         ; Call the simulator OS
+
+    TST.B   D1          ; Test D1 to see if a key has been pressed
+    BEQ     START_LOOP  ; If D1 == 0, no key pressed so keep looping
+
+    MOVE.B  #5,D0       ; Load Task 5 (Read one key) into D0
+    TRAP    #15         ; Call the simulator OS
+    ; NOTE: this is needed to reset the keyboard input polling status,
+    ; even if we don't make any use of the key which has been pressed.
+
+    ; ---------------------------------------------------------
+    ; 3. Start counting until the next key
+    ; ---------------------------------------------------------
+STOP_LOOP:
+    ADD.L   #1,D3       ; increment D3
+
+    MOVE.B  #7,D0       ; Load Task 7 (Check for keyboard input) into D0
+    TRAP    #15         ; Call the simulator OS
+    
+    TST.B   D1          ; Test D1 to see if a key has been pressed
+    BEQ     STOP_LOOP   ; If D1 == 0, no key pressed so keep looping
+
+    ; ---------------------------------------------------------
+    ; End program execution if the correct key has been pressed
+    ; ---------------------------------------------------------
+    MOVE.B  #5,D0       ; Load Task 5 (Read one key) into D0
+    TRAP    #15         ; Call the simulator OS
+
+    CMP.b   #'q',D1     ; Compare the key code returned in D1 with 'q'
+    BEQ     EXIT        ; If 'q' was pressed, then exit
+    BRA     STOP_LOOP   ; Else carry on looping
+
+EXIT:
+    MOVE.B  #9,D0       ; Load Task 9 (Terminate Program)
+    TRAP    #15         ; Halt simulator
+
+    END     START       ; Define entry execution label
+
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "Program to test input polling.",
+;     "name": "input polling",
+;     "language": "M68K",
+;     "createdAt": 1792422969570,
+;     "updatedAt": 1792432343918,
+;     "testcases": [],
+;     "id": "xJwCErJ",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }

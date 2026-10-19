@@ -28,15 +28,6 @@ def build_ui():
                          for c in data["columns"]]
         table.rows = data["rows"]
         table.update()
-
-    def on_download():
-        if not data["columns"]:
-            ui.notify("Upload a CSV first", type="warning")
-            return
-        text = csvHandler.to_csv_text(data["columns"], data["rows"])
-        ui.download.content(text, data["name"])
-
     ui.upload(on_upload=on_upload, auto_upload=True).props("accept=.csv")
-    ui.button("Download CSV", on_click=on_download)
     table = ui.table(columns=[], rows=[], row_key="Event_ID")
 
