@@ -4,6 +4,16 @@ import csvHandler
 
 
 def build_ui():
+    dark_mode = ui.dark_mode()
+    theme_button = ui.button(icon="light_mode").props('outline round').classes('shadow-lg')
+
+    def change_theme():
+        dark_mode.toggle()
+        theme_button.props('icon=dark_mode' if dark_mode.value else 'icon=light_mode')
+    
+    theme_button.on_click(change_theme).on_click(lambda: ui.notify('Dark Mode' if dark_mode.value else 'Light Mode')).classes('fixed top-4 right-4 z-50')
+
+
     data = {"columns": [], "rows": [], "name": "events.csv"}
 
     async def on_upload(e):
@@ -29,3 +39,4 @@ def build_ui():
     ui.upload(on_upload=on_upload, auto_upload=True).props("accept=.csv")
     ui.button("Download CSV", on_click=on_download)
     table = ui.table(columns=[], rows=[], row_key="Event_ID")
+
