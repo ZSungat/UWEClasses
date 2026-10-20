@@ -1,0 +1,23 @@
+    move #5, d0    ; load the value 5 into D0
+    move #1, d1    ; load the value 1 into D1
+LOOP
+    add d1, d1    ; add D1 to itself (i.e. double the value in D1)
+    sub #1, d0    ; subtract 1 from D0
+    bne LOOP     ; branch back to LOOP if the result is NOT EQUAL to zero
+    nop    ; no operation, only here to show that the loop has ended
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "A project to experiment with loops.",
+;     "name": "loops",
+;     "language": "M68K",
+;     "createdAt": 1791139157906,
+;     "updatedAt": 1791196744315,
+;     "testcases": [],
+;     "id": "oBrIGrx",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }
