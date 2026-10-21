@@ -1,0 +1,43 @@
+    move.l #84, -(sp)      ; a = 84 d0
+    move.l #36, -(sp)      ; b = 36 d1
+    bsr gcd             ; a = gcd(a, b)
+    move.l d0, d2       ; keep a copy of the answer
+    bra end
+
+; gcd(a, b): inputs in d0 and d1; answer in d0; overwrites d1 and d3
+gcd:
+    tst.l d1            ; is b zero?
+    move.l 4(sp), d1       ; (a)first parameter 
+    move.l 8(sp), d0       ; (b)second parameter
+    move.l d0, d3       ; t = a
+    divu d1,d3
+    swap d3
+    andi.l #$FFFF, d3   ; t = a % b, with the high word cleared
+    move.l d1, d0       ; a = b
+    move.l d3, d1       ; b = t
+    ADDA	#8,SP
+    bra gcd
+
+gcd_test:
+
+gcd_done:
+    rts
+
+end:
+
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "",
+;     "name": "C1W5LabSheet1",
+;     "language": "M68K",
+;     "createdAt": 1792507917128,
+;     "updatedAt": 1792512298236,
+;     "testcases": [],
+;     "id": "EKExrnx",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }
