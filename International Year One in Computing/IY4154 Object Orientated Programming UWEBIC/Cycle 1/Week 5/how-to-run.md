@@ -10,14 +10,5 @@ Windows: Windows Key + "R", then type "cmd". Or Windows Key + "X" then, click Te
 Linux: Ctr + Alt + T , for terminal.
 
 2)After opening Terminal run the code:
-java .\src\ConvertSwitch.java
-java .\src\GradeClassifier.java
-java .\src\WorksheetA_DayNameSwitch.java
-java .\src\WorksheetA_GradeClassifier.java
-java .\src\WorksheetA_ParitySwitch.java
-java .\src\WorksheetA_TemperatureAdvice.java
-java .\src\WorksheetB_CinemaPricing.java
-java .\src\WorksheetB_LibraryAccess.java
-java .\src\WorksheetB_TicketEligibility.java
-java .\src\WorksheetB_VoucherValidator.java
-
+java .\src\WorksheetA.java
+java .\src\WorksheetB.java

@@ -12,5 +12,3 @@ Linux: Ctr + Alt + T , for terminal.
 2)After opening Terminal run the code:
 java .\src\WorksheetA.java
 java .\src\WorksheetB.java
-
-
