@@ -1,0 +1,107 @@
+; Embedded Systems Design - Greenhouse Moisture Monitor
+;
+; This starter program Simulates a greenhouse soil-moisture monitor using keyboard input
+; in place of a moisture sensor. D5 stores the most recent accepted
+; percentage reading. The console displays the reading, and a
+; coloured rectangle represents its status.
+; This starter has two deliberate omissions:
+; (1) readings outside 0-100 are accepted;
+; (2) the indicator always stays green, even for dry soil.
+; Use the lab sheet to correct these behaviours.
+;
+        org $1000
+start:
+        moveq #50,d5              ; initial moisture reading = 50%
+        moveq #0, d6            ; graphic display is initially disabled
+        bsr show_status
+menu:
+        lea prompt,a1
+        move.b #18,d0
+        trap #15                  ; read command into D1
+        move.l d1,d2
+        cmpi.l #0,d2
+        beq finish
+        cmpi.l #1,d2
+        beq read_sensor
+        cmpi.l #2,d2
+        beq toggle_display
+        lea invalid_command_msg,a1
+        bsr print_line
+        bra menu
+
+read_sensor:
+        lea sensor_prompt,a1
+        move.b #18,d0
+        trap #15                  ; new reading in D1
+        move.l d1,d5              ; BUG 1: no range check (0-100)
+        bsr show_status
+        bra menu
+
+toggle_display:
+        eori.b #1,d6            ; toggles the graphic display
+        bsr show_status
+        bra menu
+
+show_status:
+        bsr draw_status
+        lea moisture_msg,a1
+        move.l d5,d1
+        move.b #17,d0             ; print label and signed number
+        trap #15
+        lea blank_msg,a1
+        bsr print_line            ; move to next line
+        rts
+
+print_line:
+        move.b #13,d0             ; print null-terminated line
+        trap #15
+        rts
+
+draw_status:
+        move.w #$FF00,d1
+        move.b #11,d0             ; clear previous drawing
+        trap #15
+	tst.b d6
+	beq done
+        move.l #$0000FF00,d1     ; BUG 2: always green
+        move.b #81,d0             ; set fill colour
+        trap #15
+        move.l #$00FFFFFF,d1
+        move.b #80,d0             ; set outline colour
+        trap #15
+        move.l #70,d1
+        move.l #80,d2
+        move.l #240,d3
+        move.l #170,d4
+        move.b #87,d0             ; draw indicator rectangle
+        trap #15
+done:
+        rts
+
+finish:
+        move.b #9,d0              ; end program
+        trap #15
+
+        org $2000
+prompt:              dc.b '1 reading, 2 status, 0 quit: ',0
+sensor_prompt:       dc.b 'Soil moisture (0-100): ',0
+moisture_msg:        dc.b 'Moisture (%) = ',0
+blank_msg:           dc.b '',0
+invalid_command_msg: dc.b 'Invalid command',0
+        end start
+
+
+; ---METADATA--- do not write below here
+; {
+;     "version": 2,
+;     "description": "Embedded system model of a greenhouse moisture monitoring system.",
+;     "name": "Greenhouse_Moisture_Monitor",
+;     "language": "M68K",
+;     "createdAt": 1794142698893,
+;     "updatedAt": 1794143806143,
+;     "testcases": [],
+;     "id": "BpvrEwq",
+;     "entry": "main.m68k",
+;     "settings": {},
+;     "files": {}
+; }
